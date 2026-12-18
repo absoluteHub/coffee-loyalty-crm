@@ -1,8 +1,8 @@
-// Creates orders with lines for a period. Run three times, changing the period:
-// 180 -> 121, then 120 -> 61, then 60 -> 1.
+// Creates orders with lines for a period. Run twice, changing the period:
+// 90 -> 46, then 45 -> 1.
 // All orders are created with status New. They are moved to Paid by a separate script.
 
-final Integer FROM_DAYS_AGO = 60;
+final Integer FROM_DAYS_AGO = 45;
 final Integer TO_DAYS_AGO = 1;
 final Double WALK_IN_RATIO = 0.6;
 
@@ -39,8 +39,8 @@ Double obtainVisitProbability(Integer customerIndex, Integer daysAgo) {
         return 0.06;
     }
     if (segment == 'ONE_TIME') {
-        Boolean isFirstVisit = daysAgo == Math.mod(customerIndex * 37, 180) + 1;
-        Boolean isSecondVisit = Math.mod(customerIndex, 3) == 0 && daysAgo == Math.mod(customerIndex * 53, 180) + 1;
+        Boolean isFirstVisit = daysAgo == Math.mod(customerIndex * 37, 90) + 1;
+        Boolean isSecondVisit = Math.mod(customerIndex, 3) == 0 && daysAgo == Math.mod(customerIndex * 53, 90) + 1;
         if (isFirstVisit || isSecondVisit) {
             return 1;
         }

@@ -34,7 +34,7 @@ List<Menu_Item__c> menuItemList = new List<Menu_Item__c>{
 };
 insert menuItemList;
 
-final Integer CUSTOMER_COUNT = 150;
+final Integer CUSTOMER_COUNT = 60;
 
 List<String> femaleNameList = new List<String>{
     'Олена', 'Анна', 'Марія', 'Катерина', 'Юлія', 'Ірина', 'Софія', 'Дарина',
