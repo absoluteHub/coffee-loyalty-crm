@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LockPaidOrder</fullName>
+    <active>true</active>
+    <description>Blocks changes to paid and cancelled orders</description>
+    <errorConditionFormula>OR (
+  AND (
+    ISPICKVAL (PRIORVALUE (Status__c), &apos;Paid&apos;),
+    NOT (ISPICKVAL (Status__c, &apos;Cancelled&apos;))
+  ),
+  ISPICKVAL (PRIORVALUE (Status__c), &apos;Cancelled&apos;)
+)</errorConditionFormula>
+    <errorMessage>Paid or cancelled orders can&apos;t be changed. To fix a paid order, cancel it and create a new one.</errorMessage>
+</ValidationRule>
