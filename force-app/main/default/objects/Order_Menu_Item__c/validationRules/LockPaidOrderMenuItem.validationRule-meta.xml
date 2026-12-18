@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LockPaidOrderMenuItem</fullName>
+    <active>true</active>
+    <description>Blocks changes to paid or cancelled order menu items</description>
+    <errorConditionFormula>NOT (ISPICKVAL(Coffee_Order__r.Status__c, &apos;New&apos;))</errorConditionFormula>
+    <errorMessage>Items of a paid or cancelled order can&apos;t be changed.</errorMessage>
+</ValidationRule>
